@@ -131,7 +131,11 @@ function getFighterName(id) {
 }
 
 function getImagePath(id) {
-    return IMAGE_FOLDER + id + IMAGE_EXTENSION;
+    const number = fighters.findIndex(
+        fighter => fighter.id === id
+    ) + 1;
+
+    return IMAGE_FOLDER + number + IMAGE_EXTENSION;
 }
 
 function createImage(id, className = "") {
