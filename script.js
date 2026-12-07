@@ -986,9 +986,9 @@ function renderCatalog() {
             createText(fighter.name, "fighter-name")
         );
 
-        const fileName = createText(
-            fighter.id + IMAGE_EXTENSION
-        );
+const fileName = createText(
+    getImagePath(fighter.id).split("/").pop()
+);
 
         fileName.style.fontSize = "9px";
         fileName.style.color = "#999eac";
