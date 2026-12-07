@@ -13,6 +13,8 @@
     --player2: #448aff;
     --player2-bg: rgba(68, 138, 255, 0.1);
     --gold: #ffd166;
+    --green: #4ade80;
+    --green-bg: #1b382a;
     --radius: 12px;
 }
 
@@ -166,6 +168,95 @@ img {
     text-align: center;
 }
 
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.mode-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 250px;
+    padding: 28px 20px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-align: center;
+    transition: transform 0.2s,
+        border-color 0.2s,
+        background 0.2s;
+}
+
+#two-player-mode {
+    background: linear-gradient(
+        135deg,
+        #321e28,
+        #1a1c24 50%,
+        #1b2b46
+    );
+}
+
+#single-player-mode {
+    background: linear-gradient(
+        135deg,
+        #242b3b,
+        #1a1c24
+    );
+}
+
+.mode-icon {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 64px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.mode-title {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.mode-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.mode-description {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.mode-card:active {
+    transform: scale(0.98);
+}
+
+.mode-indicator {
+    width: fit-content;
+    margin: 0 auto 16px;
+    padding: 5px 15px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
 .player-one {
     --player-color: var(--player1);
     --player-bg: var(--player1-bg);
@@ -290,6 +381,12 @@ img {
     color: #ff7884;
 }
 
+.button.victory {
+    background: var(--green-bg);
+    border-color: #36764e;
+    color: var(--green);
+}
+
 .button-group {
     display: flex;
     gap: 10px;
@@ -299,6 +396,10 @@ img {
 .button-group > .button {
     flex: 1;
     min-width: 0;
+}
+
+.back-button {
+    margin-top: 12px;
 }
 
 .selection-area {
@@ -357,7 +458,6 @@ img {
     border-radius: 9px;
     color: var(--text);
     text-align: center;
-    cursor: pointer;
     transition: border-color 0.15s,
         background 0.15s,
         transform 0.15s;
@@ -412,7 +512,7 @@ img {
     opacity: 0.4;
 }
 
-.fighter-card:not(:disabled):active {
+button.fighter-card:not(:disabled):active {
     transform: scale(0.96);
 }
 
@@ -535,6 +635,13 @@ img {
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
+}
+
+.score .score-caption {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 .score-separator {
@@ -709,15 +816,11 @@ img {
     height: 60px;
 }
 
-.reserve-card:not(:disabled),
-.reserve-fighter:not(:disabled) {
-    cursor: pointer;
-}
-
 .reserve-card.available,
 .reserve-fighter.available {
     border-color: var(--player-color);
     background: var(--player-bg);
+    cursor: pointer;
 }
 
 .defeated-card,
@@ -757,6 +860,134 @@ img {
     display: none;
 }
 
+.single-mode .player-settings,
+.player-settings.single-mode,
+.player-settings:has(#setup-player2[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.single-mode .scoreboard,
+.scoreboard.single-mode,
+.scoreboard:has(#score-player2[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.single-mode .battle-area,
+.battle-area.single-mode,
+.battle-area:has(#battle-player2[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.single-mode #battle-screen,
+.single-mode #selection-screen,
+.single-mode #setup-screen,
+.single-mode #result-screen {
+    max-width: 650px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#battle-screen:has(#battle-player2[hidden]),
+#selection-screen:has(#selection-player2[hidden]),
+#setup-screen:has(#setup-player2[hidden]),
+#result-screen:has(#single-result-record:not([hidden])) {
+    max-width: 650px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.battle-area:has(#battle-player2[hidden]) .current-fighter {
+    min-height: 210px;
+}
+
+.battle-area:has(#battle-player2[hidden]) .current-fighter img {
+    width: 170px;
+    height: 170px;
+}
+
+.battle-area:has(#battle-player2[hidden]) .stock-icons img {
+    width: 42px;
+    height: 42px;
+}
+
+.battle-area:has(#battle-player2[hidden]) .reserve-grid img,
+.battle-area:has(#battle-player2[hidden]) .defeated-grid img {
+    width: 75px;
+    height: 75px;
+}
+
+.single-record {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.record-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.record-item:first-child {
+    border-bottom: 3px solid var(--green);
+    color: var(--green);
+}
+
+.record-item:last-child {
+    border-bottom: 3px solid var(--player1);
+    color: var(--player1);
+}
+
+.record-item span {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.record-item strong {
+    font-size: 32px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.single-match-controls {
+    margin-top: 20px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.single-match-controls h3 {
+    font-size: 15px;
+    text-align: center;
+}
+
+.single-match-controls .button-group {
+    margin-top: 14px;
+}
+
+.single-match-controls .screen-description {
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.finish-button {
+    margin-top: 18px;
+    min-height: 52px;
+}
+
 .battle-history,
 .result-history {
     margin-top: 20px;
@@ -783,6 +1014,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 12px;
     background: var(--surface-light);
@@ -796,9 +1028,39 @@ img {
     height: 32px;
 }
 
+.history-item > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
 .history-item .winner {
     color: var(--gold);
     font-weight: 800;
+}
+
+.history-item.win,
+.history-item.victory {
+    border-left: 3px solid var(--green);
+}
+
+.history-item.lose,
+.history-item.defeat {
+    border-left: 3px solid var(--player1);
+}
+
+.history-result {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.history-result.win {
+    color: var(--green);
+}
+
+.history-result.lose {
+    color: var(--player1);
 }
 
 .empty-message {
@@ -861,6 +1123,44 @@ img {
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     letter-spacing: 4px;
+}
+
+.result-description {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.result-area.lose,
+.result-area.defeat {
+    background: radial-gradient(
+        ellipse at top,
+        #43212a,
+        var(--surface) 70%
+    );
+    border-color: #74303b;
+}
+
+.result-area.lose .winner-label,
+.result-area.defeat .winner-label,
+.result-area.lose .final-score,
+.result-area.defeat .final-score {
+    color: var(--player1);
+}
+
+.result-area.win,
+.result-area.victory {
+    background: radial-gradient(
+        ellipse at top,
+        #244735,
+        var(--surface) 70%
+    );
+    border-color: #36764e;
+}
+
+.result-area.win .winner-label,
+.result-area.victory .winner-label {
+    color: var(--green);
 }
 
 #home-button {
@@ -929,12 +1229,26 @@ img {
     justify-content: center;
     width: 65px;
     height: 65px;
+    max-width: 100%;
+    flex-shrink: 0;
     background: var(--bg);
     border: 1px dashed var(--border);
     border-radius: 8px;
     color: var(--text-muted);
     font-size: 24px;
     font-weight: 900;
+}
+
+.stock-icons .image-placeholder {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+}
+
+.current-fighter .image-placeholder {
+    width: 120px;
+    height: 120px;
+    font-size: 40px;
 }
 
 #confirm-dialog {
@@ -984,6 +1298,11 @@ img {
 }
 
 @media (hover: hover) {
+    .mode-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+    }
+
     .button.primary:not(:disabled):hover {
         background: #d9dce3;
     }
@@ -996,7 +1315,11 @@ img {
         background: #552631;
     }
 
-    .fighter-card:not(:disabled):hover {
+    .button.victory:not(:disabled):hover {
+        background: #28563c;
+    }
+
+    button.fighter-card:not(:disabled):hover {
         border-color: var(--player-color, var(--gold));
         transform: translateY(-2px);
     }
@@ -1008,6 +1331,10 @@ img {
     }
 
     .stock-button:not(:disabled):hover {
+        filter: brightness(1.2);
+    }
+
+    button.selected-card:hover {
         filter: brightness(1.2);
     }
 }
@@ -1042,6 +1369,34 @@ img {
     .screen > h2 {
         margin-bottom: 20px;
         font-size: 21px;
+    }
+
+    .mode-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .mode-card {
+        min-height: 180px;
+        padding: 20px 14px;
+        gap: 5px;
+    }
+
+    .mode-icon {
+        font-size: 44px;
+    }
+
+    .mode-title {
+        font-size: 21px;
+    }
+
+    .mode-subtitle {
+        font-size: 10px;
+    }
+
+    .mode-description {
+        font-size: 12px;
     }
 
     .player-settings {
@@ -1119,6 +1474,13 @@ img {
         font-size: 10px;
     }
 
+    .fighter-badge,
+    .order-label,
+    .fighter-order {
+        padding: 2px 5px;
+        font-size: 9px;
+    }
+
     .selected-grid {
         gap: 6px;
     }
@@ -1158,6 +1520,10 @@ img {
 
     .score span {
         font-size: 12px;
+    }
+
+    .score .score-caption {
+        font-size: 9px;
     }
 
     .current-fighter {
@@ -1214,6 +1580,59 @@ img {
         font-size: 10px;
     }
 
+    .battle-area:has(#battle-player2[hidden]) .battle-player {
+        padding: 18px 14px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .current-fighter {
+        min-height: 180px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .current-fighter img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .current-fighter .fighter-name {
+        font-size: 18px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .stock-icons img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .stock-button {
+        min-height: 54px;
+    }
+
+    .battle-area:has(#battle-player2[hidden]) .reserve-grid img,
+    .battle-area:has(#battle-player2[hidden]) .defeated-grid img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .single-record {
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .record-item {
+        padding: 10px;
+    }
+
+    .record-item strong {
+        font-size: 28px;
+    }
+
+    .single-match-controls {
+        padding: 14px 10px;
+    }
+
+    .single-match-controls .screen-description {
+        font-size: 11px;
+    }
+
     .winner-fighters {
         gap: 8px;
     }
@@ -1221,6 +1640,11 @@ img {
     .winner-fighters img {
         width: 70px;
         height: 70px;
+    }
+
+    .winner-fighters .fighter-card {
+        min-width: 80px;
+        min-height: 100px;
     }
 
     .catalog-grid {
@@ -1238,6 +1662,18 @@ img {
         font-size: 10px;
     }
 
+    .image-placeholder {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .stock-icons .image-placeholder {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
     .button {
         font-size: 13px;
     }
@@ -1248,6 +1684,35 @@ img {
 
     .history-item {
         font-size: 11px;
+    }
+
+    .result-area {
+        padding: 30px 12px;
+    }
+
+    .final-score {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 360px) {
+    .fighter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .fighter-card {
+        min-height: 105px;
+    }
+
+    .stock-icons {
+        gap: 3px;
+    }
+
+    .stock-icons img,
+    .stock-icon {
+        width: 23px;
+        height: 23px;
     }
 }
 
