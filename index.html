@@ -15,7 +15,7 @@
 
     <header class="header">
         <div class="header-inner">
-            <span class="version">Ver.1.0</span>
+            <span class="version">Ver.1.1</span>
             <h1>特おま</h1>
             <p class="subtitle">SPECIAL RANDOM</p>
             <p class="description">SUPER SMASH BROS. ULTIMATE</p>
@@ -24,14 +24,60 @@
 
     <main class="container">
 
-        <section id="setup-screen" class="screen">
+        <section id="mode-screen" class="screen">
+
+            <h2>SELECT GAME MODE</h2>
+
+            <p class="screen-description">
+                プレイするモードを選択してください。
+            </p>
+
+            <div class="mode-grid">
+
+                <button id="two-player-mode" class="mode-card">
+                    <span class="mode-icon">02</span>
+                    <span class="mode-title">2人用モード</span>
+                    <span class="mode-subtitle">TWO PLAYERS</span>
+                    <span class="mode-description">
+                        1台の端末で2人分の対戦を管理
+                    </span>
+                </button>
+
+                <button id="single-player-mode" class="mode-card">
+                    <span class="mode-icon">01</span>
+                    <span class="mode-title">1人用モード</span>
+                    <span class="mode-subtitle">SINGLE PLAYER</span>
+                    <span class="mode-description">
+                        自分のファイターとストックを管理
+                    </span>
+                </button>
+
+            </div>
+
+            <div class="rule-info">
+                <h3>特殊おまかせ</h3>
+                <p>全86ファイターから5体をランダム抽選</p>
+                <p>5体の中から使用する3体を選択</p>
+                <p>1体3ストック・合計9ストック</p>
+                <p>勝者は残りストックを引き継ぐ</p>
+            </div>
+
+        </section>
+
+        <section id="setup-screen" class="screen" hidden>
+
+            <div class="mode-indicator" id="current-mode-label">
+                TWO PLAYERS
+            </div>
 
             <h2>プレイヤー設定</h2>
 
-            <div class="player-settings">
+            <div id="player-settings" class="player-settings">
 
                 <div class="player-card player-one">
+
                     <span class="player-label">PLAYER 1</span>
+
                     <input
                         type="text"
                         id="player1-name"
@@ -39,12 +85,15 @@
                         maxlength="20"
                         autocomplete="off"
                     >
+
                 </div>
 
-                <div class="vs-label">VS</div>
+                <div id="setup-vs" class="vs-label">VS</div>
 
-                <div class="player-card player-two">
+                <div id="setup-player2" class="player-card player-two">
+
                     <span class="player-label">PLAYER 2</span>
+
                     <input
                         type="text"
                         id="player2-name"
@@ -52,19 +101,28 @@
                         maxlength="20"
                         autocomplete="off"
                     >
+
                 </div>
 
             </div>
 
             <div class="rule-info">
-                <h3>特殊おまかせ</h3>
-                <p>全86ファイターから5体ずつランダム抽選</p>
-                <p>5体の中から使用する3体を選択</p>
-                <p>1体3ストック・合計9ストック</p>
+
+                <h3>対戦ルール</h3>
+
+                <p>抽選ファイター：5体</p>
+                <p>使用ファイター：3体</p>
+                <p>初期ストック：各3ストック</p>
+                <p>合計ストック：9ストック</p>
+
             </div>
 
             <button id="draw-button" class="button primary">
                 ランダム抽選
+            </button>
+
+            <button id="setup-back-button" class="button secondary back-button">
+                モード選択に戻る
             </button>
 
         </section>
@@ -81,33 +139,49 @@
             <div class="selection-area player-one">
 
                 <div class="section-header">
+
                     <h3 id="selection-player1-name">PLAYER 1</h3>
-                    <span id="player1-selection-count">0 / 3</span>
+
+                    <span id="player1-selection-count">
+                        0 / 3
+                    </span>
+
                 </div>
 
                 <div id="player1-fighters" class="fighter-grid"></div>
 
                 <div class="selected-area">
+
                     <h4>選択済みファイター</h4>
+
                     <div id="player1-selected" class="selected-grid"></div>
+
                 </div>
 
             </div>
 
-            <div class="vs-label">VS</div>
+            <div id="selection-vs" class="vs-label">VS</div>
 
-            <div class="selection-area player-two">
+            <div id="selection-player2" class="selection-area player-two">
 
                 <div class="section-header">
+
                     <h3 id="selection-player2-name">PLAYER 2</h3>
-                    <span id="player2-selection-count">0 / 3</span>
+
+                    <span id="player2-selection-count">
+                        0 / 3
+                    </span>
+
                 </div>
 
                 <div id="player2-fighters" class="fighter-grid"></div>
 
                 <div class="selected-area">
+
                     <h4>選択済みファイター</h4>
+
                     <div id="player2-selected" class="selected-grid"></div>
+
                 </div>
 
             </div>
@@ -117,6 +191,7 @@
             </button>
 
             <div class="button-group">
+
                 <button id="redraw-button" class="button secondary">
                     再抽選
                 </button>
@@ -124,6 +199,7 @@
                 <button id="selection-reset-button" class="button secondary">
                     リセット
                 </button>
+
             </div>
 
         </section>
@@ -131,39 +207,93 @@
         <section id="battle-screen" class="screen" hidden>
 
             <div class="battle-heading">
+
                 <h2>BATTLE</h2>
+
                 <span id="battle-number">第1試合</span>
+
             </div>
 
-            <div class="scoreboard">
+            <div id="scoreboard" class="scoreboard">
 
                 <div class="score player-one">
-                    <span id="score-player1-name">PLAYER 1</span>
+
+                    <span id="score-player1-name">
+                        PLAYER 1
+                    </span>
+
                     <strong id="player1-total-stock">9</strong>
+
+                    <span class="score-caption">
+                        TOTAL STOCK
+                    </span>
+
                 </div>
 
-                <div class="score-separator">:</div>
+                <div id="score-separator" class="score-separator">
+                    :
+                </div>
 
-                <div class="score player-two">
-                    <span id="score-player2-name">PLAYER 2</span>
+                <div id="score-player2" class="score player-two">
+
+                    <span id="score-player2-name">
+                        PLAYER 2
+                    </span>
+
                     <strong id="player2-total-stock">9</strong>
+
+                    <span class="score-caption">
+                        TOTAL STOCK
+                    </span>
+
                 </div>
 
             </div>
 
-            <div class="battle-area">
+            <div id="single-record" class="single-record" hidden>
+
+                <div class="record-item">
+
+                    <span>WIN</span>
+
+                    <strong id="single-win-count">0</strong>
+
+                </div>
+
+                <div class="record-item">
+
+                    <span>LOSE</span>
+
+                    <strong id="single-lose-count">0</strong>
+
+                </div>
+
+            </div>
+
+            <div id="battle-area" class="battle-area">
 
                 <div class="battle-player player-one">
 
-                    <h3 id="battle-player1-name">PLAYER 1</h3>
+                    <h3 id="battle-player1-name">
+                        PLAYER 1
+                    </h3>
 
-                    <div id="player1-current-fighter" class="current-fighter"></div>
+                    <div
+                        id="player1-current-fighter"
+                        class="current-fighter"
+                    ></div>
 
-                    <div id="player1-stock-icons" class="stock-icons"></div>
+                    <div
+                        id="player1-stock-icons"
+                        class="stock-icons"
+                    ></div>
 
-                    <div id="player1-stock-count" class="stock-count">3</div>
+                    <div id="player1-stock-count" class="stock-count">
+                        3
+                    </div>
 
                     <div class="stock-controls">
+
                         <button
                             id="player1-minus"
                             class="stock-button minus"
@@ -175,27 +305,41 @@
                             class="stock-button plus"
                             aria-label="プレイヤー1のストックを増やす"
                         >＋</button>
+
                     </div>
 
                     <h4>控えファイター</h4>
+
                     <div id="player1-reserve" class="reserve-grid"></div>
 
                     <h4>撃破済み</h4>
+
                     <div id="player1-defeated" class="defeated-grid"></div>
 
                 </div>
 
-                <div class="battle-player player-two">
+                <div id="battle-player2" class="battle-player player-two">
 
-                    <h3 id="battle-player2-name">PLAYER 2</h3>
+                    <h3 id="battle-player2-name">
+                        PLAYER 2
+                    </h3>
 
-                    <div id="player2-current-fighter" class="current-fighter"></div>
+                    <div
+                        id="player2-current-fighter"
+                        class="current-fighter"
+                    ></div>
 
-                    <div id="player2-stock-icons" class="stock-icons"></div>
+                    <div
+                        id="player2-stock-icons"
+                        class="stock-icons"
+                    ></div>
 
-                    <div id="player2-stock-count" class="stock-count">3</div>
+                    <div id="player2-stock-count" class="stock-count">
+                        3
+                    </div>
 
                     <div class="stock-controls">
+
                         <button
                             id="player2-minus"
                             class="stock-button minus"
@@ -207,26 +351,64 @@
                             class="stock-button plus"
                             aria-label="プレイヤー2のストックを増やす"
                         >＋</button>
+
                     </div>
 
                     <h4>控えファイター</h4>
+
                     <div id="player2-reserve" class="reserve-grid"></div>
 
                     <h4>撃破済み</h4>
+
                     <div id="player2-defeated" class="defeated-grid"></div>
 
                 </div>
 
             </div>
 
-            <div id="battle-message" class="battle-message" aria-live="polite"></div>
+            <div
+                id="battle-message"
+                class="battle-message"
+                aria-live="polite"
+            ></div>
+
+            <div id="single-match-controls" class="single-match-controls" hidden>
+
+                <h3>試合結果</h3>
+
+                <div class="button-group">
+
+                    <button id="single-win-button" class="button victory">
+                        試合勝利
+                    </button>
+
+                    <button id="single-lose-button" class="button danger">
+                        試合敗北
+                    </button>
+
+                </div>
+
+                <p class="screen-description">
+                    勝利時は残りストックを引き継ぎます。
+                    敗北時は次のファイターを選択します。
+                </p>
+
+                <button id="single-finish-win-button" class="button victory finish-button">
+                    相手の全ファイターを撃破
+                </button>
+
+            </div>
 
             <div class="battle-history">
+
                 <h3>対戦履歴</h3>
+
                 <div id="history-list"></div>
+
             </div>
 
             <div class="button-group">
+
                 <button id="undo-button" class="button secondary" disabled>
                     1つ戻す
                 </button>
@@ -234,15 +416,18 @@
                 <button id="battle-reset-button" class="button danger">
                     対戦終了
                 </button>
+
             </div>
 
         </section>
 
         <section id="result-screen" class="screen" hidden>
 
-            <div class="result-area">
+            <div id="result-area" class="result-area">
 
-                <p class="winner-label">WINNER</p>
+                <p id="result-label" class="winner-label">
+                    WINNER
+                </p>
 
                 <h2 id="winner-name"></h2>
 
@@ -250,15 +435,44 @@
 
                 <div id="final-score" class="final-score"></div>
 
+                <p id="result-description" class="result-description"></p>
+
+            </div>
+
+            <div id="single-result-record" class="single-record" hidden>
+
+                <div class="record-item">
+
+                    <span>WIN</span>
+
+                    <strong id="result-win-count">0</strong>
+
+                </div>
+
+                <div class="record-item">
+
+                    <span>LOSE</span>
+
+                    <strong id="result-lose-count">0</strong>
+
+                </div>
+
             </div>
 
             <div class="result-history">
+
                 <h3>対戦結果</h3>
+
                 <div id="result-history-list"></div>
+
             </div>
 
             <button id="rematch-button" class="button primary">
                 もう一度対戦
+            </button>
+
+            <button id="result-undo-button" class="button secondary back-button">
+                対戦結果を取り消す
             </button>
 
             <button id="home-button" class="button secondary">
@@ -290,6 +504,7 @@
         <p id="confirm-message"></p>
 
         <div class="button-group">
+
             <button id="confirm-cancel" class="button secondary">
                 キャンセル
             </button>
@@ -297,14 +512,19 @@
             <button id="confirm-ok" class="button danger">
                 確定
             </button>
+
         </div>
 
     </dialog>
 
     <footer class="footer">
+
         <p>特おま SPECIAL RANDOM</p>
+
         <p>Unofficial Super Smash Bros. Ultimate Fan Tool</p>
-        <p>Ver.1.0</p>
+
+        <p>Ver.1.1</p>
+
     </footer>
 
 </body>
