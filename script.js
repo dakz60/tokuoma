@@ -1,113 +1,122 @@
 
 "use strict";
 
-const fighters = [
-    { id: "mario", name: "マリオ" },
-    { id: "donkey", name: "ドンキーコング" },
-    { id: "link", name: "リンク" },
-    { id: "samus", name: "サムス" },
-    { id: "dark_samus", name: "ダークサムス" },
-    { id: "yoshi", name: "ヨッシー" },
-    { id: "kirby", name: "カービィ" },
-    { id: "fox", name: "フォックス" },
-    { id: "pikachu", name: "ピカチュウ" },
-    { id: "luigi", name: "ルイージ" },
-    { id: "ness", name: "ネス" },
-    { id: "captain_falcon", name: "キャプテン・ファルコン" },
-    { id: "jigglypuff", name: "プリン" },
-    { id: "peach", name: "ピーチ" },
-    { id: "daisy", name: "デイジー" },
-    { id: "bowser", name: "クッパ" },
-    { id: "ice_climbers", name: "アイスクライマー" },
-    { id: "sheik", name: "シーク" },
-    { id: "zelda", name: "ゼルダ" },
-    { id: "dr_mario", name: "ドクターマリオ" },
-    { id: "pichu", name: "ピチュー" },
-    { id: "falco", name: "ファルコ" },
-    { id: "marth", name: "マルス" },
-    { id: "lucina", name: "ルキナ" },
-    { id: "young_link", name: "こどもリンク" },
-    { id: "ganondorf", name: "ガノンドロフ" },
-    { id: "mewtwo", name: "ミュウツー" },
-    { id: "roy", name: "ロイ" },
-    { id: "chrom", name: "クロム" },
-    { id: "game_watch", name: "Mr.ゲーム＆ウォッチ" },
-    { id: "meta_knight", name: "メタナイト" },
-    { id: "pit", name: "ピット" },
-    { id: "dark_pit", name: "ブラックピット" },
-    { id: "zero_suit_samus", name: "ゼロスーツサムス" },
-    { id: "wario", name: "ワリオ" },
-    { id: "snake", name: "スネーク" },
-    { id: "ike", name: "アイク" },
-    { id: "pokemon_trainer", name: "ポケモントレーナー" },
-    { id: "diddy_kong", name: "ディディーコング" },
-    { id: "lucas", name: "リュカ" },
-    { id: "sonic", name: "ソニック" },
-    { id: "dedede", name: "デデデ" },
-    { id: "olimar", name: "ピクミン＆オリマー" },
-    { id: "lucario", name: "ルカリオ" },
-    { id: "rob", name: "ロボット" },
-    { id: "toon_link", name: "トゥーンリンク" },
-    { id: "wolf", name: "ウルフ" },
-    { id: "villager", name: "むらびと" },
-    { id: "mega_man", name: "ロックマン" },
-    { id: "wii_fit_trainer", name: "Wii Fit トレーナー" },
-    { id: "rosalina", name: "ロゼッタ＆チコ" },
-    { id: "little_mac", name: "リトル・マック" },
-    { id: "greninja", name: "ゲッコウガ" },
-    { id: "mii_brawler", name: "格闘Mii" },
-    { id: "mii_swordfighter", name: "剣術Mii" },
-    { id: "mii_gunner", name: "射撃Mii" },
-    { id: "palutena", name: "パルテナ" },
-    { id: "pac_man", name: "パックマン" },
-    { id: "robin", name: "ルフレ" },
-    { id: "shulk", name: "シュルク" },
-    { id: "bowser_jr", name: "クッパJr." },
-    { id: "duck_hunt", name: "ダックハント" },
-    { id: "ryu", name: "リュウ" },
-    { id: "ken", name: "ケン" },
-    { id: "cloud", name: "クラウド" },
-    { id: "corrin", name: "カムイ" },
-    { id: "bayonetta", name: "ベヨネッタ" },
-    { id: "inkling", name: "インクリング" },
-    { id: "ridley", name: "リドリー" },
-    { id: "simon", name: "シモン" },
-    { id: "richter", name: "リヒター" },
-    { id: "king_k_rool", name: "キングクルール" },
-    { id: "isabelle", name: "しずえ" },
-    { id: "incineroar", name: "ガオガエン" },
-    { id: "piranha_plant", name: "パックンフラワー" },
-    { id: "joker", name: "ジョーカー" },
-    { id: "hero", name: "勇者" },
-    { id: "banjo_kazooie", name: "バンジョー＆カズーイ" },
-    { id: "terry", name: "テリー" },
-    { id: "byleth", name: "ベレト／ベレス" },
-    { id: "min_min", name: "ミェンミェン" },
-    { id: "steve", name: "スティーブ" },
-    { id: "sephiroth", name: "セフィロス" },
-    { id: "pyra_mythra", name: "ホムラ／ヒカリ" },
-    { id: "kazuya", name: "カズヤ" },
-    { id: "sora", name: "ソラ" }
+const fighterNames = [
+    "マリオ",
+    "ドンキーコング",
+    "リンク",
+    "サムス",
+    "ダークサムス",
+    "ヨッシー",
+    "カービィ",
+    "フォックス",
+    "ピカチュウ",
+    "ルイージ",
+    "ネス",
+    "キャプテン・ファルコン",
+    "プリン",
+    "ピーチ",
+    "デイジー",
+    "クッパ",
+    "アイスクライマー",
+    "シーク",
+    "ゼルダ",
+    "ドクターマリオ",
+    "ピチュー",
+    "ファルコ",
+    "マルス",
+    "ルキナ",
+    "こどもリンク",
+    "ガノンドロフ",
+    "ミュウツー",
+    "ロイ",
+    "クロム",
+    "Mr.ゲーム＆ウォッチ",
+    "メタナイト",
+    "ピット",
+    "ブラックピット",
+    "ゼロスーツサムス",
+    "ワリオ",
+    "スネーク",
+    "アイク",
+    "ポケモントレーナー",
+    "ディディーコング",
+    "リュカ",
+    "ソニック",
+    "デデデ",
+    "ピクミン＆オリマー",
+    "ルカリオ",
+    "ロボット",
+    "トゥーンリンク",
+    "ウルフ",
+    "むらびと",
+    "ロックマン",
+    "Wii Fit トレーナー",
+    "ロゼッタ＆チコ",
+    "リトル・マック",
+    "ゲッコウガ",
+    "格闘Mii",
+    "剣術Mii",
+    "射撃Mii",
+    "パルテナ",
+    "パックマン",
+    "ルフレ",
+    "シュルク",
+    "クッパJr.",
+    "ダックハント",
+    "リュウ",
+    "ケン",
+    "クラウド",
+    "カムイ",
+    "ベヨネッタ",
+    "インクリング",
+    "リドリー",
+    "シモン",
+    "リヒター",
+    "キングクルール",
+    "しずえ",
+    "ガオガエン",
+    "パックンフラワー",
+    "ジョーカー",
+    "勇者",
+    "バンジョー＆カズーイ",
+    "テリー",
+    "ベレト／ベレス",
+    "ミェンミェン",
+    "スティーブ",
+    "セフィロス",
+    "ホムラ／ヒカリ",
+    "カズヤ",
+    "ソラ"
 ];
+
+const fighters = fighterNames.map((name, index) => ({
+    id: index + 1,
+    name: name
+}));
 
 const IMAGE_FOLDER = "icons/";
 const IMAGE_EXTENSION = ".png";
+
 const DRAW_COUNT = 5;
 const SELECT_COUNT = 3;
 const MAX_STOCK = 3;
 
 const $ = id => document.getElementById(id);
 
-const fighterMap = new Map(
-    fighters.map(fighter => [fighter.id, fighter])
-);
-
+let gameMode = null;
 let players = [];
 let battleHistory = [];
 let undoHistory = [];
+
 let battleNumber = 1;
 let winnerIndex = null;
-let currentScreen = "setup";
+let singleResult = null;
+
+let singleWins = 0;
+let singleLosses = 0;
+
+let currentScreen = "mode-screen";
 let confirmAction = null;
 
 function createPlayer(name) {
@@ -118,58 +127,66 @@ function createPlayer(name) {
         current: null,
         reserve: [],
         defeated: [],
-        stock: MAX_STOCK
+        stock: 0
     };
 }
 
 function getFighter(id) {
-    return fighterMap.get(id);
+    return fighters.find(fighter => fighter.id === id);
 }
 
 function getFighterName(id) {
-    return getFighter(id)?.name || "";
+    const fighter = getFighter(id);
+    return fighter ? fighter.name : "未選択";
 }
 
 function getImagePath(id) {
-    const number = fighters.findIndex(
-        fighter => fighter.id === id
-    ) + 1;
-
-    return IMAGE_FOLDER + number + IMAGE_EXTENSION;
-}
-
-function createImage(id, className = "") {
-    const img = document.createElement("img");
-
-    img.src = getImagePath(id);
-    img.alt = getFighterName(id);
-    img.className = className;
-    img.draggable = false;
-
-    img.addEventListener("error", () => {
-        const placeholder = document.createElement("div");
-
-        placeholder.className = "image-placeholder";
-        placeholder.textContent = "?";
-        placeholder.title = getImagePath(id);
-
-        img.replaceWith(placeholder);
-    }, { once: true });
-
-    return img;
+    return IMAGE_FOLDER + id + IMAGE_EXTENSION;
 }
 
 function createText(text, className = "") {
     const element = document.createElement("span");
 
     element.textContent = text;
-    element.className = className;
+
+    if (className) {
+        element.className = className;
+    }
 
     return element;
 }
 
+function createImage(id, className = "") {
+    const image = document.createElement("img");
+
+    image.src = getImagePath(id);
+    image.alt = getFighterName(id);
+    image.draggable = false;
+
+    if (className) {
+        image.className = className;
+    }
+
+    image.addEventListener("error", () => {
+        const placeholder = document.createElement("span");
+
+        placeholder.className = "image-placeholder";
+
+        if (image.className) {
+            placeholder.className += " " + image.className;
+        }
+
+        placeholder.textContent = "?";
+        placeholder.title = getFighterName(id);
+
+        image.replaceWith(placeholder);
+    }, { once: true });
+
+    return image;
+}
+
 function createEmptyMessage(text) {
-    const element = document.createElement("div");
+    const element = document.createElement("p");
 
     element.className = "empty-message";
     element.textContent = text;
@@ -177,24 +194,65 @@ function createEmptyMessage(text) {
     return element;
 }
 
-function showScreen(screen) {
-    const screens = [
-        "setup",
-        "selection",
-        "battle",
-        "result"
-    ];
-
-    screens.forEach(name => {
-        $(name + "-screen").hidden = name !== screen;
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.hidden = true;
     });
 
-    currentScreen = screen;
+    $(screenId).hidden = false;
+
+    currentScreen = screenId;
 
     window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: "auto"
     });
+}
+
+function isSingleMode() {
+    return gameMode === "single";
+}
+
+function applyMode() {
+    const single = isSingleMode();
+
+    document.body.classList.toggle("single-mode", single);
+
+    const secondPlayerElements = [
+        "setup-player2",
+        "setup-vs",
+        "selection-player2",
+        "selection-vs",
+        "score-player2",
+        "score-separator",
+        "battle-player2"
+    ];
+
+    secondPlayerElements.forEach(id => {
+        $(id).hidden = single;
+    });
+
+    $("single-record").hidden = !single;
+    $("single-match-controls").hidden = !single;
+    $("single-result-record").hidden = !single;
+
+    $("current-mode-label").textContent = single
+        ? "SINGLE PLAYER"
+        : "TWO PLAYERS";
+
+    $("player1-name").placeholder = single
+        ? "プレイヤー名"
+        : "プレイヤー1";
+}
+
+function chooseMode(mode) {
+    gameMode = mode;
+
+    clearBattleData();
+
+    applyMode();
+
+    showScreen("setup-screen");
 }
 
 function shuffle(array) {
@@ -203,8 +261,10 @@ function shuffle(array) {
     for (let i = result.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
 
-        [result[i], result[j]] =
-            [result[j], result[i]];
+        [result[i], result[j]] = [
+            result[j],
+            result[i]
+        ];
     }
 
     return result;
@@ -216,17 +276,39 @@ function drawFighters() {
         .map(fighter => fighter.id);
 }
 
+function clearBattleData() {
+    players = [];
+    battleHistory = [];
+    undoHistory = [];
+
+    battleNumber = 1;
+    winnerIndex = null;
+    singleResult = null;
+
+    singleWins = 0;
+    singleLosses = 0;
+}
+
 function startDraw() {
-    const name1 =
-        $("player1-name").value.trim() || "PLAYER 1";
+    if (!gameMode) {
+        return;
+    }
 
-    const name2 =
-        $("player2-name").value.trim() || "PLAYER 2";
+    clearBattleData();
 
-    players = [
-        createPlayer(name1),
-        createPlayer(name2)
-    ];
+    const player1Name =
+        $("player1-name").value.trim() ||
+        (isSingleMode() ? "PLAYER" : "PLAYER 1");
+
+    players.push(createPlayer(player1Name));
+
+    if (!isSingleMode()) {
+        const player2Name =
+            $("player2-name").value.trim() ||
+            "PLAYER 2";
+
+        players.push(createPlayer(player2Name));
+    }
 
     performDraw();
 }
@@ -238,33 +320,40 @@ function performDraw() {
         player.current = null;
         player.reserve = [];
         player.defeated = [];
-        player.stock = MAX_STOCK;
+        player.stock = 0;
     });
 
     battleHistory = [];
     undoHistory = [];
+
     battleNumber = 1;
     winnerIndex = null;
+    singleResult = null;
+
+    singleWins = 0;
+    singleLosses = 0;
 
     renderSelection();
-    showScreen("selection");
+
+    showScreen("selection-screen");
 }
 
 function toggleFighter(playerIndex, fighterId) {
-    if (currentScreen !== "selection") {
+    if (currentScreen !== "selection-screen") {
         return;
     }
 
     const player = players[playerIndex];
 
-    if (!player.drawn.includes(fighterId)) {
+    if (!player || !player.drawn.includes(fighterId)) {
         return;
     }
 
-    const index = player.selected.indexOf(fighterId);
+    const selectedIndex =
+        player.selected.indexOf(fighterId);
 
-    if (index !== -1) {
-        player.selected.splice(index, 1);
+    if (selectedIndex !== -1) {
+        player.selected.splice(selectedIndex, 1);
     } else {
         if (player.selected.length >= SELECT_COUNT) {
             return;
@@ -278,75 +367,94 @@ function toggleFighter(playerIndex, fighterId) {
 
 function createFighterCard(playerIndex, fighterId) {
     const player = players[playerIndex];
+
     const selectedIndex =
         player.selected.indexOf(fighterId);
 
-    const button = document.createElement("button");
+    const selected = selectedIndex !== -1;
 
-    button.type = "button";
-    button.className = "fighter-card";
+    const card = document.createElement("button");
 
-    button.setAttribute(
+    card.type = "button";
+    card.className = "fighter-card";
+
+    card.setAttribute(
         "aria-pressed",
-        String(selectedIndex !== -1)
+        String(selected)
     );
 
-    if (selectedIndex !== -1) {
-        button.classList.add("selected");
+    if (selected) {
+        card.classList.add("selected");
     }
 
     if (selectedIndex === 0) {
-        button.classList.add("leader");
+        card.classList.add("leader");
     }
 
-    if (
-        player.selected.length === SELECT_COUNT &&
-        selectedIndex === -1
-    ) {
-        button.classList.add("unavailable");
-        button.disabled = true;
+    if (!selected &&
+        player.selected.length >= SELECT_COUNT) {
+        card.classList.add("unavailable");
+        card.disabled = true;
     }
 
-    if (selectedIndex === 0) {
-        button.appendChild(
-            createText("先鋒", "fighter-badge")
-        );
-    }
+    card.appendChild(
+        createImage(fighterId, "fighter-icon")
+    );
 
-    button.appendChild(createImage(fighterId));
-
-    button.appendChild(
+    card.appendChild(
         createText(
             getFighterName(fighterId),
             "fighter-name"
         )
     );
 
-    button.addEventListener("click", () => {
+    if (selected) {
+        card.appendChild(
+            createText(
+                selectedIndex === 0
+                    ? "先鋒"
+                    : "控え",
+                "fighter-badge"
+            )
+        );
+    }
+
+    card.addEventListener("click", () => {
         toggleFighter(playerIndex, fighterId);
     });
 
-    return button;
+    return card;
 }
 
 function renderSelected(playerIndex) {
     const player = players[playerIndex];
-    const number = playerIndex + 1;
 
-    const container = $(`player${number}-selected`);
+    const container = $(
+        `player${playerIndex + 1}-selected`
+    );
 
     container.replaceChildren();
 
     for (let i = 0; i < SELECT_COUNT; i++) {
         const fighterId = player.selected[i];
 
-        if (!fighterId) {
+        if (fighterId === undefined) {
             const empty = document.createElement("div");
 
             empty.className = "selected-slot empty";
-            empty.textContent = "未選択";
+
+            empty.appendChild(
+                createText(
+                    i === 0 ? "先鋒" : "控え"
+                )
+            );
+
+            empty.appendChild(
+                createText("未選択")
+            );
 
             container.appendChild(empty);
+
             continue;
         }
 
@@ -362,7 +470,9 @@ function renderSelected(playerIndex) {
             )
         );
 
-        card.appendChild(createImage(fighterId));
+        card.appendChild(
+            createImage(fighterId)
+        );
 
         card.appendChild(
             createText(
@@ -370,8 +480,6 @@ function renderSelected(playerIndex) {
                 "fighter-name"
             )
         );
-
-        card.title = "タップして選択解除";
 
         card.addEventListener("click", () => {
             toggleFighter(playerIndex, fighterId);
@@ -392,7 +500,9 @@ function renderSelection() {
             .textContent =
                 `${player.selected.length} / ${SELECT_COUNT}`;
 
-        const container = $(`player${number}-fighters`);
+        const container = $(
+            `player${number}-fighters`
+        );
 
         container.replaceChildren();
 
@@ -406,19 +516,17 @@ function renderSelection() {
     });
 
     $("battle-start-button").disabled =
-        !players.every(
-            player =>
-                player.selected.length === SELECT_COUNT
+        players.length === 0 ||
+        !players.every(player =>
+            player.selected.length === SELECT_COUNT
         );
 }
 
 function startBattle() {
-    if (
-        !players.every(
-            player =>
-                player.selected.length === SELECT_COUNT
-        )
-    ) {
+    if (!players.length ||
+        !players.every(player =>
+            player.selected.length === SELECT_COUNT
+        )) {
         return;
     }
 
@@ -429,32 +537,55 @@ function startBattle() {
         player.stock = MAX_STOCK;
     });
 
-    battleNumber = 1;
     battleHistory = [];
     undoHistory = [];
-    winnerIndex = null;
 
-    showScreen("battle");
+    battleNumber = 1;
+    winnerIndex = null;
+    singleResult = null;
+
+    singleWins = 0;
+    singleLosses = 0;
+
+    showScreen("battle-screen");
+
     renderBattle();
 }
 
 function getTotalStock(player) {
-    return (
-        player.stock +
-        player.reserve.length * MAX_STOCK
-    );
+    if (!player) {
+        return 0;
+    }
+
+    const currentStock =
+        player.current !== null
+            ? player.stock
+            : 0;
+
+    return currentStock +
+        player.reserve.length * MAX_STOCK;
 }
 
 function saveUndo() {
+    const snapshot = {
+        gameMode: gameMode,
+        players: players,
+        battleHistory: battleHistory,
+        battleNumber: battleNumber,
+        winnerIndex: winnerIndex,
+        singleResult: singleResult,
+        singleWins: singleWins,
+        singleLosses: singleLosses,
+        currentScreen: currentScreen
+    };
+
     undoHistory.push(
-        JSON.stringify({
-            players,
-            battleHistory,
-            battleNumber,
-            winnerIndex,
-            currentScreen
-        })
+        JSON.stringify(snapshot)
     );
+
+    if (undoHistory.length > 200) {
+        undoHistory.shift();
+    }
 }
 
 function undoAction() {
@@ -462,38 +593,61 @@ function undoAction() {
         return;
     }
 
-    const previous = JSON.parse(undoHistory.pop());
+    const snapshot = JSON.parse(
+        undoHistory.pop()
+    );
 
-    players = previous.players;
-    battleHistory = previous.battleHistory;
-    battleNumber = previous.battleNumber;
-    winnerIndex = previous.winnerIndex;
+    gameMode = snapshot.gameMode;
+    players = snapshot.players;
+    battleHistory = snapshot.battleHistory;
+    battleNumber = snapshot.battleNumber;
+    winnerIndex = snapshot.winnerIndex;
+    singleResult = snapshot.singleResult;
+    singleWins = snapshot.singleWins;
+    singleLosses = snapshot.singleLosses;
 
-    showScreen(previous.currentScreen);
-    renderBattle();
+    applyMode();
+
+    showScreen(snapshot.currentScreen);
+
+    if (currentScreen === "result-screen") {
+        renderResult();
+    } else {
+        renderBattle();
+    }
+}
+
+function isBattleActive() {
+    if (currentScreen !== "battle-screen") {
+        return false;
+    }
+
+    if (winnerIndex !== null ||
+        singleResult !== null) {
+        return false;
+    }
+
+    return players.every(player =>
+        player.current !== null &&
+        player.stock > 0
+    );
 }
 
 function changeStock(playerIndex, amount) {
-    if (
-        currentScreen !== "battle" ||
-        winnerIndex !== null
-    ) {
+    if (!isBattleActive()) {
         return;
     }
 
     const player = players[playerIndex];
-    const opponent = players[1 - playerIndex];
 
-    if (!player.current || !opponent.current) {
+    if (!player || player.current === null) {
         return;
     }
 
     const nextStock = player.stock + amount;
 
-    if (
-        nextStock < 0 ||
-        nextStock > MAX_STOCK
-    ) {
+    if (nextStock < 0 ||
+        nextStock > MAX_STOCK) {
         return;
     }
 
@@ -505,72 +659,204 @@ function changeStock(playerIndex, amount) {
         defeatFighter(playerIndex);
     }
 
-    if (winnerIndex !== null) {
-        renderResult();
-    } else {
+    if (currentScreen === "battle-screen") {
         renderBattle();
     }
 }
 
 function defeatFighter(playerIndex) {
     const player = players[playerIndex];
-    const opponent = players[1 - playerIndex];
 
-    battleHistory.push({
-        number: battleNumber,
-        winnerName: opponent.name,
-        winnerFighter: opponent.current,
-        loserName: player.name,
-        loserFighter: player.current,
-        remainingStock: opponent.stock
-    });
+    if (!player || player.current === null) {
+        return;
+    }
 
-    player.defeated.push(player.current);
+    const defeatedId = player.current;
+
+    player.defeated.push(defeatedId);
+
     player.current = null;
     player.stock = 0;
 
-    if (player.reserve.length === 0) {
-        winnerIndex = 1 - playerIndex;
+    if (isSingleMode()) {
+        singleLosses++;
+
+        battleHistory.push({
+            mode: "single",
+            number: battleNumber,
+            result: "lose",
+            fighter: defeatedId,
+            remainingStock: 0
+        });
+
+        if (player.reserve.length === 0) {
+            singleResult = "lose";
+
+            finishBattle();
+
+            return;
+        }
+
+        battleNumber++;
+
+        return;
     }
+
+    const opponentIndex = playerIndex === 0 ? 1 : 0;
+
+    const opponent = players[opponentIndex];
+
+    battleHistory.push({
+        mode: "two",
+        number: battleNumber,
+        winnerName: opponent.name,
+        loserName: player.name,
+        winnerFighter: opponent.current,
+        loserFighter: defeatedId,
+        remainingStock: opponent.stock
+    });
+
+    if (player.reserve.length === 0) {
+        winnerIndex = opponentIndex;
+
+        finishBattle();
+
+        return;
+    }
+
+    battleNumber++;
 }
 
 function selectNextFighter(playerIndex, fighterId) {
-    if (
-        currentScreen !== "battle" ||
-        winnerIndex !== null
-    ) {
+    if (currentScreen !== "battle-screen") {
+        return;
+    }
+
+    if (winnerIndex !== null ||
+        singleResult !== null) {
         return;
     }
 
     const player = players[playerIndex];
 
-    if (player.current !== null) {
+    if (!player || player.current !== null) {
         return;
     }
 
-    const index = player.reserve.indexOf(fighterId);
+    const reserveIndex =
+        player.reserve.indexOf(fighterId);
 
-    if (index === -1) {
+    if (reserveIndex === -1) {
         return;
     }
 
     saveUndo();
 
+    player.reserve.splice(reserveIndex, 1);
+
     player.current = fighterId;
-    player.reserve.splice(index, 1);
     player.stock = MAX_STOCK;
+
+    renderBattle();
+}
+
+function recordSingleWin() {
+    if (!isSingleMode() || !isBattleActive()) {
+        return;
+    }
+
+    if (singleWins >= SELECT_COUNT) {
+        return;
+    }
+
+    const player = players[0];
+
+    saveUndo();
+
+    singleWins++;
+
+    battleHistory.push({
+        mode: "single",
+        number: battleNumber,
+        result: "win",
+        fighter: player.current,
+        remainingStock: player.stock
+    });
+
+    if (singleWins >= SELECT_COUNT) {
+        singleResult = "win";
+        winnerIndex = 0;
+
+        finishBattle();
+
+        return;
+    }
 
     battleNumber++;
 
     renderBattle();
 }
 
+function recordSingleLoss() {
+    if (!isSingleMode() || !isBattleActive()) {
+        return;
+    }
+
+    saveUndo();
+
+    defeatFighter(0);
+
+    if (currentScreen === "battle-screen") {
+        renderBattle();
+    }
+}
+
+function finishSingleWin() {
+    if (!isSingleMode() || !isBattleActive()) {
+        return;
+    }
+
+    openConfirm(
+        "勝利確定",
+        "相手の全ファイターを撃破しましたか？",
+        () => {
+            if (!isBattleActive()) {
+                return;
+            }
+
+            saveUndo();
+
+            const player = players[0];
+
+            battleHistory.push({
+                mode: "single",
+                number: battleNumber,
+                result: "finish",
+                fighter: player.current,
+                remainingStock: player.stock
+            });
+
+            singleWins = SELECT_COUNT;
+            singleResult = "win";
+            winnerIndex = 0;
+
+            finishBattle();
+        }
+    );
+}
+
+function finishBattle() {
+    showScreen("result-screen");
+
+    renderResult();
+}
+
 function renderCurrentFighter(playerIndex) {
     const player = players[playerIndex];
-    const number = playerIndex + 1;
 
-    const container =
-        $(`player${number}-current-fighter`);
+    const container = $(
+        `player${playerIndex + 1}-current-fighter`
+    );
 
     container.replaceChildren();
 
@@ -581,8 +867,10 @@ function renderCurrentFighter(playerIndex) {
 
     if (player.current === null) {
         container.appendChild(
-            createEmptyMessage(
-                "次のファイターを選択してください"
+            createText(
+                player.reserve.length > 0
+                    ? "次のファイターを選択"
+                    : "全ファイター撃破"
             )
         );
 
@@ -603,13 +891,14 @@ function renderCurrentFighter(playerIndex) {
 
 function renderStockIcons(playerIndex) {
     const player = players[playerIndex];
-    const number = playerIndex + 1;
 
-    const container = $(`player${number}-stock-icons`);
+    const container = $(
+        `player${playerIndex + 1}-stock-icons`
+    );
 
     container.replaceChildren();
 
-    if (!player.current) {
+    if (player.current === null) {
         return;
     }
 
@@ -629,9 +918,10 @@ function renderStockIcons(playerIndex) {
 
 function renderReserve(playerIndex) {
     const player = players[playerIndex];
-    const number = playerIndex + 1;
 
-    const container = $(`player${number}-reserve`);
+    const container = $(
+        `player${playerIndex + 1}-reserve`
+    );
 
     container.replaceChildren();
 
@@ -643,48 +933,60 @@ function renderReserve(playerIndex) {
         return;
     }
 
+    const available =
+        player.current === null &&
+        winnerIndex === null &&
+        singleResult === null;
+
     player.reserve.forEach(fighterId => {
-        const button = document.createElement("button");
+        const card = document.createElement("button");
 
-        button.type = "button";
-        button.className = "reserve-card";
+        card.type = "button";
+        card.className = "reserve-card";
+        card.disabled = !available;
 
-        button.disabled =
-            player.current !== null ||
-            winnerIndex !== null;
-
-        if (!button.disabled) {
-            button.classList.add("available");
+        if (available) {
+            card.classList.add("available");
         }
 
-        button.appendChild(createImage(fighterId));
+        card.appendChild(
+            createImage(fighterId)
+        );
 
-        button.appendChild(
+        card.appendChild(
             createText(
                 getFighterName(fighterId),
                 "fighter-name"
             )
         );
 
-        button.addEventListener("click", () => {
-            selectNextFighter(playerIndex, fighterId);
+        card.appendChild(
+            createText("3 STOCK")
+        );
+
+        card.addEventListener("click", () => {
+            selectNextFighter(
+                playerIndex,
+                fighterId
+            );
         });
 
-        container.appendChild(button);
+        container.appendChild(card);
     });
 }
 
 function renderDefeated(playerIndex) {
     const player = players[playerIndex];
-    const number = playerIndex + 1;
 
-    const container = $(`player${number}-defeated`);
+    const container = $(
+        `player${playerIndex + 1}-defeated`
+    );
 
     container.replaceChildren();
 
     if (player.defeated.length === 0) {
         container.appendChild(
-            createEmptyMessage("撃破済みなし")
+            createEmptyMessage("撃破なし")
         );
 
         return;
@@ -695,7 +997,9 @@ function renderDefeated(playerIndex) {
 
         card.className = "defeated-card";
 
-        card.appendChild(createImage(fighterId));
+        card.appendChild(
+            createImage(fighterId)
+        );
 
         card.appendChild(
             createText(
@@ -709,26 +1013,27 @@ function renderDefeated(playerIndex) {
 }
 
 function renderBattleMessage() {
-    const waitingPlayer = players.find(
-        player =>
-            player.current === null &&
-            player.reserve.length > 0
+    const waitingPlayer = players.find(player =>
+        player.current === null &&
+        player.reserve.length > 0
     );
 
     if (waitingPlayer) {
         $("battle-message").textContent =
-            `${waitingPlayer.name}は次のファイターを選択してください。`;
+            `${waitingPlayer.name}：次のファイターを選択してください。`;
 
         return;
     }
 
-    if (battleNumber === 1) {
+    if (isSingleMode()) {
         $("battle-message").textContent =
-            "対戦開始！ 撃墜された側のストックを減らしてください。";
-    } else {
-        $("battle-message").textContent =
-            "勝者は残りストックを引き継いで対戦してください。";
+            "残りストックを調整して、試合結果を入力してください。";
+
+        return;
     }
+
+    $("battle-message").textContent =
+        "対戦中：撃破されたストックを減らしてください。";
 }
 
 function renderHistory(containerId) {
@@ -738,58 +1043,108 @@ function renderHistory(containerId) {
 
     if (battleHistory.length === 0) {
         container.appendChild(
-            createEmptyMessage("まだ対戦履歴はありません")
+            createEmptyMessage("まだ対戦履歴がありません")
         );
 
         return;
     }
 
-    battleHistory.forEach(record => {
+    battleHistory.forEach(history => {
         const item = document.createElement("div");
 
         item.className = "history-item";
 
-        const winner = document.createElement("div");
-
-        winner.appendChild(
-            createText(
-                `第${record.number}試合`,
-                "order-label"
-            )
-        );
-
-        winner.appendChild(
-            createImage(record.winnerFighter)
-        );
-
-        winner.appendChild(
-            createText(
-                `${record.winnerName}：${getFighterName(record.winnerFighter)}`,
-                "winner"
-            )
-        );
-
-        const loser = document.createElement("div");
-
-        loser.appendChild(
-            createImage(record.loserFighter)
-        );
-
-        loser.appendChild(
-            createText(
-                `${record.loserName}：${getFighterName(record.loserFighter)}`
-            )
-        );
-
-        item.appendChild(winner);
-
         item.appendChild(
-            createText(
-                `残り${record.remainingStock}ストック`
-            )
+            createText(`第${history.number}試合`)
         );
 
-        item.appendChild(loser);
+        if (history.mode === "single") {
+            const won = history.result !== "lose";
+
+            item.classList.add(
+                won ? "win" : "lose"
+            );
+
+            const fighterArea =
+                document.createElement("div");
+
+            fighterArea.appendChild(
+                createImage(history.fighter)
+            );
+
+            fighterArea.appendChild(
+                createText(
+                    getFighterName(history.fighter)
+                )
+            );
+
+            item.appendChild(fighterArea);
+
+            item.appendChild(
+                createText(
+                    history.result === "finish"
+                        ? "最終勝利確定"
+                        : won ? "WIN" : "LOSE",
+                    `history-result ${won ? "win" : "lose"}`
+                )
+            );
+
+            item.appendChild(
+                createText(
+                    `残り ${history.remainingStock} STOCK`
+                )
+            );
+        } else {
+            const winnerArea =
+                document.createElement("div");
+
+            winnerArea.className = "winner";
+
+            winnerArea.appendChild(
+                createImage(history.winnerFighter)
+            );
+
+            winnerArea.appendChild(
+                createText(
+                    `${history.winnerName} WIN`
+                )
+            );
+
+            winnerArea.appendChild(
+                createText(
+                    getFighterName(history.winnerFighter)
+                )
+            );
+
+            item.appendChild(winnerArea);
+
+            const loserArea =
+                document.createElement("div");
+
+            loserArea.appendChild(
+                createImage(history.loserFighter)
+            );
+
+            loserArea.appendChild(
+                createText(
+                    `${history.loserName} LOSE`
+                )
+            );
+
+            loserArea.appendChild(
+                createText(
+                    getFighterName(history.loserFighter)
+                )
+            );
+
+            item.appendChild(loserArea);
+
+            item.appendChild(
+                createText(
+                    `勝者残り ${history.remainingStock} STOCK`
+                )
+            );
+        }
 
         container.appendChild(item);
     });
@@ -798,6 +1153,8 @@ function renderHistory(containerId) {
 function renderBattle() {
     $("battle-number").textContent =
         `第${battleNumber}試合`;
+
+    const active = isBattleActive();
 
     players.forEach((player, index) => {
         const number = index + 1;
@@ -814,52 +1171,67 @@ function renderBattle() {
         $(`player${number}-stock-count`)
             .textContent = player.stock;
 
-        const canChange =
-            player.current !== null &&
-            players[1 - index].current !== null &&
-            winnerIndex === null;
-
         $(`player${number}-minus`).disabled =
-            !canChange || player.stock === 0;
+            !active ||
+            player.current === null ||
+            player.stock <= 0;
 
         $(`player${number}-plus`).disabled =
-            !canChange || player.stock === MAX_STOCK;
+            !active ||
+            player.current === null ||
+            player.stock >= MAX_STOCK;
 
         renderCurrentFighter(index);
+
         renderStockIcons(index);
+
         renderReserve(index);
+
         renderDefeated(index);
     });
+
+    if (isSingleMode()) {
+        $("single-win-count").textContent =
+            singleWins;
+
+        $("single-lose-count").textContent =
+            singleLosses;
+
+        $("single-win-button").disabled =
+            !active;
+
+        $("single-lose-button").disabled =
+            !active;
+
+        $("single-finish-win-button").disabled =
+            !active;
+    }
 
     $("undo-button").disabled =
         undoHistory.length === 0;
 
     renderBattleMessage();
+
     renderHistory("history-list");
 }
 
-function renderResult() {
-    const winner = players[winnerIndex];
-
-    $("winner-name").textContent = winner.name;
-
-    $("final-score").textContent =
-        `${getTotalStock(players[0])} : ${getTotalStock(players[1])}`;
-
+function renderResultFighters(player) {
     const container = $("winner-fighters");
 
     container.replaceChildren();
 
-    winner.selected.forEach(fighterId => {
+    player.selected.forEach(fighterId => {
         const card = document.createElement("div");
 
         card.className = "fighter-card";
 
-        if (winner.defeated.includes(fighterId)) {
+        if (player.defeated.includes(fighterId)) {
             card.classList.add("defeated");
         }
 
-        card.appendChild(createImage(fighterId));
+        card.appendChild(
+            createImage(fighterId)
+        );
 
         card.appendChild(
             createText(
@@ -868,51 +1240,119 @@ function renderResult() {
             )
         );
 
+        let stock = 0;
+
+        if (player.current === fighterId) {
+            stock = player.stock;
+        } else if (
+            player.reserve.includes(fighterId)
+        ) {
+            stock = MAX_STOCK;
+        }
+
+        card.appendChild(
+            createText(`${stock} STOCK`)
+        );
+
         container.appendChild(card);
     });
+}
 
-    renderHistory("result-history-list");
+function renderResult() {
+    const resultArea = $("result-area");
 
-    let resultUndo = $("result-undo-button");
+    resultArea.classList.remove(
+        "win",
+        "lose",
+        "victory",
+        "defeat"
+    );
 
-    if (!resultUndo) {
-        resultUndo = document.createElement("button");
+    if (isSingleMode()) {
+        const player = players[0];
 
-        resultUndo.id = "result-undo-button";
-        resultUndo.className = "button secondary";
-        resultUndo.textContent = "対戦結果を取り消す";
-        resultUndo.style.marginTop = "12px";
+        const won = singleResult === "win";
 
-        $("home-button").before(resultUndo);
-
-        resultUndo.addEventListener(
-            "click",
-            undoAction
+        resultArea.classList.add(
+            won ? "win" : "lose"
         );
+
+        $("result-label").textContent =
+            won ? "VICTORY" : "DEFEAT";
+
+        $("winner-name").textContent =
+            player.name;
+
+        $("final-score").textContent =
+            `${singleWins} WIN / ${singleLosses} LOSE`;
+
+        $("result-description").textContent =
+            won
+                ? `対戦勝利！ 残り ${getTotalStock(player)} ストック`
+                : "全ファイターが撃破されました。";
+
+        $("result-win-count").textContent =
+            singleWins;
+
+        $("result-lose-count").textContent =
+            singleLosses;
+
+        $("single-result-record").hidden = false;
+
+        renderResultFighters(player);
+    } else {
+        const winner = players[winnerIndex];
+
+        if (!winner) {
+            return;
+        }
+
+        $("result-label").textContent =
+            "WINNER";
+
+        $("winner-name").textContent =
+            winner.name;
+
+        $("final-score").textContent =
+            `${getTotalStock(players[0])} : ${getTotalStock(players[1])}`;
+
+        $("result-description").textContent =
+            `残り ${getTotalStock(winner)} ストックで勝利！`;
+
+        $("single-result-record").hidden = true;
+
+        renderResultFighters(winner);
     }
 
-    resultUndo.disabled = undoHistory.length === 0;
+    $("result-undo-button").disabled =
+        undoHistory.length === 0;
 
-    showScreen("result");
+    renderHistory("result-history-list");
 }
 
 function resetGame() {
-    if (players.length === 2) {
-        $("player1-name").value = players[0].name;
-        $("player2-name").value = players[1].name;
+    clearBattleData();
+
+    gameMode = null;
+
+    document.body.classList.remove("single-mode");
+
+    showScreen("mode-screen");
+}
+
+function rematch() {
+    if (players.length === 0) {
+        resetGame();
+
+        return;
     }
 
-    players = [];
-    battleHistory = [];
-    undoHistory = [];
-    battleNumber = 1;
-    winnerIndex = null;
-
-    showScreen("setup");
+    performDraw();
 }
 
 function openConfirm(title, message, action) {
     $("confirm-title").textContent = title;
+
     $("confirm-message").textContent = message;
 
     confirmAction = action;
@@ -923,7 +1363,9 @@ function openConfirm(title, message, action) {
 function closeConfirm() {
     confirmAction = null;
 
-    $("confirm-dialog").close();
+    if ($("confirm-dialog").open) {
+        $("confirm-dialog").close();
+    }
 }
 
 function renderCatalog() {
@@ -933,100 +1375,118 @@ function renderCatalog() {
 
     let loaded = 0;
     let failed = 0;
-    let completed = 0;
 
     function updateStatus() {
-        $("image-status").textContent =
-            `画像確認：${completed} / ${fighters.length}　` +
-            `成功：${loaded}　失敗：${failed}`;
-    }
+        const checked = loaded + failed;
 
-    updateStatus();
+        $("image-status").textContent =
+            `画像読み込み：${loaded} / ${fighters.length}体` +
+            `　未登録：${failed}体` +
+            (checked < fighters.length
+                ? "　確認中..."
+                : "");
+    }
 
     fighters.forEach(fighter => {
         const card = document.createElement("div");
 
         card.className = "catalog-card";
 
-        const img = document.createElement("img");
+        const image = document.createElement("img");
 
-        img.alt = fighter.name;
-        img.draggable = false;
+        image.alt = fighter.name;
+        image.draggable = false;
 
-        img.addEventListener("load", () => {
+        image.addEventListener("load", () => {
             loaded++;
-            completed++;
 
             updateStatus();
         }, { once: true });
 
-        img.addEventListener("error", () => {
+        image.addEventListener("error", () => {
             failed++;
-            completed++;
 
             const placeholder =
-                document.createElement("div");
+                document.createElement("span");
 
-            placeholder.className = "image-placeholder";
+            placeholder.className =
+                "image-placeholder";
+
             placeholder.textContent = "?";
 
-            img.replaceWith(placeholder);
-
-            card.title =
-                `画像なし：${getImagePath(fighter.id)}`;
+            image.replaceWith(placeholder);
 
             updateStatus();
         }, { once: true });
 
-        img.src = getImagePath(fighter.id);
-
-        card.appendChild(img);
+        card.appendChild(image);
 
         card.appendChild(
-            createText(fighter.name, "fighter-name")
+            createText(
+                `No.${fighter.id}`
+            )
         );
 
-const fileName = createText(
-    getImagePath(fighter.id).split("/").pop()
-);
+        card.appendChild(
+            createText(
+                fighter.name,
+                "fighter-name"
+            )
+        );
 
-        fileName.style.fontSize = "9px";
-        fileName.style.color = "#999eac";
-
-        card.appendChild(fileName);
+        card.appendChild(
+            createText(
+                `${fighter.id}${IMAGE_EXTENSION}`
+            )
+        );
 
         container.appendChild(card);
+
+        image.src = getImagePath(fighter.id);
     });
+
+    updateStatus();
 }
 
-$("draw-button").addEventListener(
-    "click",
-    startDraw
-);
+$("two-player-mode").addEventListener("click", () => {
+    chooseMode("two");
+});
 
-$("battle-start-button").addEventListener(
-    "click",
-    startBattle
-);
+$("single-player-mode").addEventListener("click", () => {
+    chooseMode("single");
+});
+
+$("setup-back-button").addEventListener("click", () => {
+    resetGame();
+});
+
+$("draw-button").addEventListener("click", () => {
+    startDraw();
+});
+
+$("battle-start-button").addEventListener("click", () => {
+    startBattle();
+});
 
 $("redraw-button").addEventListener("click", () => {
     openConfirm(
         "再抽選",
-        "両プレイヤーのファイターを再抽選しますか？",
+        "現在の抽選結果を破棄して再抽選しますか？",
         performDraw
     );
 });
 
-$("selection-reset-button").addEventListener(
-    "click",
-    () => {
-        openConfirm(
-            "リセット",
-            "現在の抽選結果を破棄しますか？",
-            resetGame
-        );
-    }
-);
+$("selection-reset-button").addEventListener("click", () => {
+    openConfirm(
+        "リセット",
+        "プレイヤー設定に戻りますか？",
+        () => {
+            clearBattleData();
+
+            showScreen("setup-screen");
+        }
+    );
+});
 
 $("player1-minus").addEventListener("click", () => {
     changeStock(0, -1);
@@ -1044,36 +1504,45 @@ $("player2-plus").addEventListener("click", () => {
     changeStock(1, 1);
 });
 
-$("undo-button").addEventListener(
-    "click",
-    undoAction
-);
+$("single-win-button").addEventListener("click", () => {
+    recordSingleWin();
+});
 
-$("battle-reset-button").addEventListener(
-    "click",
-    () => {
-        openConfirm(
-            "対戦終了",
-            "現在の対戦を終了しますか？",
-            resetGame
-        );
-    }
-);
+$("single-lose-button").addEventListener("click", () => {
+    recordSingleLoss();
+});
 
-$("rematch-button").addEventListener(
-    "click",
-    performDraw
-);
+$("single-finish-win-button").addEventListener("click", () => {
+    finishSingleWin();
+});
 
-$("home-button").addEventListener(
-    "click",
-    resetGame
-);
+$("undo-button").addEventListener("click", () => {
+    undoAction();
+});
 
-$("confirm-cancel").addEventListener(
-    "click",
-    closeConfirm
-);
+$("result-undo-button").addEventListener("click", () => {
+    undoAction();
+});
+
+$("battle-reset-button").addEventListener("click", () => {
+    openConfirm(
+        "対戦終了",
+        "現在の対戦を終了してホームに戻りますか？",
+        resetGame
+    );
+});
+
+$("rematch-button").addEventListener("click", () => {
+    rematch();
+});
+
+$("home-button").addEventListener("click", () => {
+    resetGame();
+});
+
+$("confirm-cancel").addEventListener("click", () => {
+    closeConfirm();
+});
 
 $("confirm-ok").addEventListener("click", () => {
     const action = confirmAction;
@@ -1085,14 +1554,14 @@ $("confirm-ok").addEventListener("click", () => {
     }
 });
 
+$("confirm-dialog").addEventListener("cancel", () => {
+    confirmAction = null;
+});
+
 $("confirm-dialog").addEventListener("close", () => {
     confirmAction = null;
 });
 
-$("fighter-catalog").addEventListener("toggle", () => {
-    if ($("fighter-catalog").open) {
-        renderCatalog();
-    }
-});
+renderCatalog();
 
-showScreen("setup");
+showScreen("mode-screen");
